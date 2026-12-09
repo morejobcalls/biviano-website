@@ -30,6 +30,10 @@
     } catch (e) { /* never block a human on a check failure */ }
     return false;
   }
+  // Solicitation filter (added 2026-12-09): vendors pitching services through
+  // the contact form were landing in the CRM as leads. A link plus 2+ sales
+  // phrases, or 3+ links, is held back with a message instead of being sent.
+  function isPitch(t){t=(t||'').toLowerCase().replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g,' ');var l=(t.match(/(https?:\/\/|www\.)\S+|\b[a-z0-9-]+(\.[a-z0-9-]+)*\.(com|net|org|io|co|ai|app|xyz|info|biz|online|site|top|dev|agency)\b/g)||[]).length;if(l>=3)return true;if(!l)return false;var w=['seo','backlink','leads','new customers','potential customers','more customers','clients','traffic','ranking','free trial','try it free','free for','per month','/month','a month','pricing','plans start','our system','our platform','our service','our software','our team','our agency','we help','we offer','we provide','unsubscribe','opt out','opt-out','virtual assistant','outsourc','web design','redesign','marketing','first page','book a demo','sign up','subscription','opportunities','job openings','start here','get started','click here','monitor'],n=0;for(var i=0;i<w.length;i++){if(t.indexOf(w[i])>-1)n++;}return n>=2;}
   var LEAD_SOURCE = 'Website - bivianocontracting.com';
   var PHONE = '617-678-6446';
   var TEL = '6176786446';
@@ -115,6 +119,11 @@
 
       var payload = buildPayload(form);
       if (isBot(form)) { showSuccess(form); return; }
+      if (isPitch([payload.message, payload.full_name, payload.address].join(' '))) {
+        setError(form, 'Please remove any web links from your message and send again, or call us at ' +
+          '<a href="tel:' + TEL + '" style="color:#9a2424;font-weight:700;text-decoration:underline;">' + PHONE + '</a>.');
+        return;
+      }
 
       // Require name (first+last, or full) AND phone.
       var hasName = (payload.first_name && payload.last_name) || payload.full_name;
