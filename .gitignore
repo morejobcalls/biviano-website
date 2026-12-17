@@ -6,3 +6,5 @@ package-lock.json
 _scrape/
 PICKUP.md
 modular-lp.html
+_build/
+_preview-*.html

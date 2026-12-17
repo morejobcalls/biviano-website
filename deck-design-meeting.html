@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Analytics + ad attribution (GA4, click-to-call, gclid/utm capture). Shared file: assets/analytics.js -->
+  <script src="assets/analytics.js" defer></script>
+  <title>Book Your Free Custom Design Meeting | Biviano General Contracting</title>
+  <meta name="description" content="Get an exact price and a custom design for your new deck. Free 15-minute meeting with Mike Biviano." />
+  <link rel="icon" type="image/png" href="assets/brand/favicon-dark.png" />
+  <link rel="apple-touch-icon" href="assets/brand/favicon-dark.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Biviano General Contracting" />
+  <meta property="og:title" content="Book Your Free Custom Design Meeting | Biviano General Contracting" />
+  <meta property="og:description" content="Get an exact price and a custom design for your new deck. Free 15-minute meeting with Mike Biviano." />
+  <meta property="og:url" content="https://www.bivianocontracting.com/deck-design-meeting" />
+  <meta property="og:image" content="https://www.bivianocontracting.com/assets/brand/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Book Your Free Custom Design Meeting | Biviano General Contracting" />
+  <meta name="twitter:description" content="Get an exact price and a custom design for your new deck. Free 15-minute meeting with Mike Biviano." />
+  <meta name="twitter:image" content="https://www.bivianocontracting.com/assets/brand/og-image.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#0d1520',
+              900: '#111d2e',
+              800: '#162338',
+              700: '#1e2f47',
+              600: '#243857',
+            },
+            gold: {
+              300: '#f0c96a',
+              400: '#e8b84b',
+              500: '#d4a030',
+              600: '#b8861e',
+            },
+            stone: {
+              50:  '#f9f7f3',
+              100: '#f2ede4',
+              200: '#e5dccf',
+            }
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'Georgia', 'serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          letterSpacing: {
+            tightest: '-0.04em',
+            tighter: '-0.03em',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: 'Inter', system-ui, sans-serif; }
+    .font-display { font-family: 'Playfair Display', Georgia, serif; }
+
+    /* Grain texture overlay */
+    .grain::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    /* Smooth scroll */
+    html { scroll-behavior: smooth; }
+
+    /* Nav transition */
+    #nav { transition: background 0.3s ease, box-shadow 0.3s ease; }
+    #nav.scrolled { background: rgba(13,21,32,0.97); box-shadow: 0 2px 24px rgba(0,0,0,0.4); }
+
+    /* Button hover states */
+    .btn-gold {
+      background: linear-gradient(135deg, #e8b84b 0%, #d4a030 100%);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      box-shadow: 0 4px 20px rgba(212,160,48,0.35);
+    }
+    .btn-gold:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 8px 28px rgba(212,160,48,0.45); }
+    .btn-gold:active { transform: translateY(0); }
+    .btn-gold:focus-visible { outline: 2px solid #e8b84b; outline-offset: 3px; }
+
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.35);
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.08); transform: translateY(-1px); }
+    .btn-outline:active { transform: translateY(0); }
+    .btn-outline:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+
+    .btn-navy {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 4px 16px rgba(13,21,32,0.3);
+    }
+    .btn-navy:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(13,21,32,0.4); }
+    .btn-navy:active { transform: translateY(0); }
+    .btn-navy:focus-visible { outline: 2px solid #111d2e; outline-offset: 3px; }
+
+    /* Service card hover */
+    .service-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 2px 12px rgba(13,21,32,0.08), 0 1px 4px rgba(13,21,32,0.06);
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(13,21,32,0.14), 0 4px 12px rgba(13,21,32,0.08); }
+    .service-card:focus-within { outline: 2px solid #d4a030; outline-offset: 2px; }
+
+    /* Testimonial card */
+    .testimonial-card {
+      box-shadow: 0 2px 16px rgba(13,21,32,0.07), 0 1px 4px rgba(13,21,32,0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .testimonial-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(13,21,32,0.12), 0 4px 12px rgba(13,21,32,0.08); }
+
+    /* Step number glow */
+    .step-number { text-shadow: 0 0 40px rgba(212,160,48,0.3); }
+
+    /* Scroll reveal — applied by JS after page load */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Phone pulse */
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(212,160,48,0.5); }
+      70% { box-shadow: 0 0 0 10px rgba(212,160,48,0); }
+      100% { box-shadow: 0 0 0 0 rgba(212,160,48,0); }
+    }
+    .phone-pulse { animation: pulse-ring 2s ease infinite; }
+
+    /* Gold underline accent */
+    .gold-underline { position: relative; display: inline-block; }
+    .gold-underline::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -4px;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, #e8b84b, #d4a030);
+      border-radius: 2px;
+    }
+
+    /* Mobile menu: hidden by default, shown when .open is toggled */
+    .mobile-menu { display: none !important; }
+    .mobile-menu.open { display: flex !important; }
+    @media (min-width: 1024px) {
+      .mobile-menu { display: none !important; }
+    }
+
+    /* Services dropdown */
+    .dropdown { visibility: hidden; opacity: 0; transform: translateY(8px); transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s; }
+    .dropdown-parent:hover .dropdown, .dropdown-parent:focus-within .dropdown { visibility: visible; opacity: 1; transform: translateY(0); }
+
+    /* Counter animation */
+    .counter { transition: all 0.1s ease; }
+
+    /* Floating CTA bar */
+    #floating-cta {
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+    }
+    #floating-cta.show { transform: translateY(0); }
+  </style>
+  <link rel="canonical" href="https://www.bivianocontracting.com/deck-design-meeting" />
+  <meta name="robots" content="noindex" />
+</head>
+<body class="bg-stone-50 text-navy-900 antialiased">
+
+<!-- ============================================================
+     STICKY NAVIGATION
+     ============================================================ -->
+<nav id="nav" class="fixed top-0 left-0 right-0 z-50 bg-navy-950/95 backdrop-blur-sm">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="flex items-center justify-between h-16 lg:h-18">
+
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-3 group" aria-label="Biviano General Contracting Home">
+        <img src="assets/brand/favicon-dark.png" alt="Biviano General Contracting logo" class="h-10 w-10 rounded-full object-contain flex-shrink-0 bg-white/5" style="transition: transform 0.15s ease;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'" />
+        <div class="leading-tight">
+          <div class="text-white font-semibold text-sm tracking-wide">BIVIANO</div>
+          <div class="text-gold-400 text-xs font-medium tracking-widest uppercase">General Contracting</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden lg:flex items-center gap-6">
+        <div class="dropdown-parent relative">
+          <a href="/service" class="text-white/75 hover:text-white text-sm font-medium flex items-center gap-1 py-5">
+            Services <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          </a>
+          <div class="dropdown absolute top-full left-1/2 -translate-x-1/2 pt-1 z-50 w-56">
+            <div class="bg-navy-900 rounded-xl border border-white/10 py-2" style="box-shadow:0 20px 48px rgba(0,0,0,0.45);">
+              <a href="https://bivianomodularbuilders.com" target="_blank" rel="noopener" class="flex items-center gap-3 px-4 py-2.5 hover:bg-white/8 transition-colors duration-150"><span class="text-white/85 hover:text-white text-sm">Custom Modular Homes</span></a>
+              <a href="/service-decks" class="flex items-center gap-3 px-4 py-2.5 hover:bg-white/8 transition-colors duration-150"><span class="text-white/85 hover:text-white text-sm">Decks</span></a>
+              <a href="/service-adu" class="flex items-center gap-3 px-4 py-2.5 hover:bg-white/8 transition-colors duration-150"><span class="text-white/85 hover:text-white text-sm">Accessory Dwelling Units</span></a>
+              <a href="/service-renovations" class="flex items-center gap-3 px-4 py-2.5 hover:bg-white/8 transition-colors duration-150"><span class="text-white/85 hover:text-white text-sm">Renovations &amp; Additions</span></a>
+              <a href="/service-kitchen" class="flex items-center gap-3 px-4 py-2.5 hover:bg-white/8 transition-colors duration-150"><span class="text-white/85 hover:text-white text-sm">Kitchen &amp; Baths</span></a>
+              <a href="/service-elevation" class="flex items-center gap-3 px-4 py-2.5 hover:bg-white/8 transition-colors duration-150"><span class="text-white/85 hover:text-white text-sm">House Elevations</span></a>
+              <a href="/service-small" class="flex items-center gap-3 px-4 py-2.5 hover:bg-white/8 transition-colors duration-150"><span class="text-white/85 hover:text-white text-sm">Small Projects</span></a>
+            </div>
+          </div>
+        </div>
+        <a href="/testimonial" class="text-white/75 hover:text-white text-sm font-medium transition-colors duration-150">Testimonials</a>
+        <a href="/finance" class="text-white/75 hover:text-white text-sm font-medium transition-colors duration-150">Financing</a>
+        <a href="/about" class="text-white/75 hover:text-white text-sm font-medium transition-colors duration-150">About Us</a>
+        <a href="/community" class="text-white/75 hover:text-white text-sm font-medium transition-colors duration-150">Community</a>
+      </div>
+
+      <!-- Desktop CTA -->
+      <div class="hidden lg:flex items-center gap-3">
+        <a href="tel:6176786446" class="text-white/80 hover:text-gold-400 text-sm font-medium transition-colors duration-150 flex items-center gap-2">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+          617-678-6446
+        </a>
+        <a href="/contact" class="btn-gold text-navy-950 font-semibold text-sm px-5 py-2.5 rounded-md">
+          Get My Free Estimate
+        </a>
+      </div>
+
+      <!-- Mobile hamburger -->
+      <button id="menu-btn" class="lg:hidden text-white p-2" aria-label="Open menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h18M3 6h18M3 18h18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="mobile-menu flex-col bg-navy-900 border-t border-white/10 px-5 py-4 gap-1">
+    <div class="text-white/50 text-xs uppercase tracking-wider pt-2 pb-1">Services</div>
+    <a href="https://bivianomodularbuilders.com" target="_blank" rel="noopener" class="text-white/80 hover:text-white py-2 pl-3 text-sm block border-l border-white/20">Custom Modular Homes</a>
+    <a href="/service-decks" class="text-white/80 hover:text-white py-2 pl-3 text-sm block border-l border-white/20">Decks</a>
+    <a href="/service-adu" class="text-white/80 hover:text-white py-2 pl-3 text-sm block border-l border-white/20">Accessory Dwelling Units</a>
+    <a href="/service-renovations" class="text-white/80 hover:text-white py-2 pl-3 text-sm block border-l border-white/20">Renovations &amp; Additions</a>
+    <a href="/service-kitchen" class="text-white/80 hover:text-white py-2 pl-3 text-sm block border-l border-white/20">Kitchen &amp; Baths</a>
+    <a href="/service-elevation" class="text-white/80 hover:text-white py-2 pl-3 text-sm block border-l border-white/20">House Elevations</a>
+    <a href="/service-small" class="text-white/80 hover:text-white py-2 pl-3 text-sm block border-l border-white/20 mb-2">Small Projects</a>
+    <a href="/testimonial" class="text-white/80 hover:text-white py-2.5 text-sm font-medium border-b border-white/10 block">Testimonials</a>
+    <a href="/finance" class="text-white/80 hover:text-white py-2.5 text-sm font-medium border-b border-white/10 block">Financing</a>
+    <a href="/about" class="text-white/80 hover:text-white py-2.5 text-sm font-medium border-b border-white/10 block">About Us</a>
+    <a href="/community" class="text-white/80 hover:text-white py-2.5 text-sm font-medium border-b border-white/10 block">Community</a>
+    <div class="pt-3 flex flex-col gap-2">
+      <a href="tel:6176786446" class="btn-outline text-white font-semibold text-sm px-5 py-3 rounded-md text-center">Call: 617-678-6446</a>
+      <a href="/contact" class="btn-gold text-navy-950 font-semibold text-sm px-5 py-3 rounded-md text-center">Get My Free Estimate</a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ============================================================
+     DECK DESIGN MEETING — booking page after the deck calculator
+     ============================================================ -->
+<section class="bg-navy-950 relative overflow-hidden grain" style="padding-top:64px;">
+  <div class="relative z-10 max-w-4xl mx-auto px-5 lg:px-8 pt-10 pb-12 lg:pt-14 lg:pb-16">
+    <div id="dm-sent" class="hidden mb-7 rounded-xl px-5 py-4" style="background:rgba(232,184,75,.14);border:1px solid rgba(232,184,75,.45);">
+      <p class="text-gold-300 font-semibold text-base">✓ Your estimate is on its way to <span id="dm-email" class="text-white"></span></p>
+      <p class="text-white/65 text-sm mt-1">Keep an eye on your inbox (and the spam folder, just in case).</p>
+    </div>
+    <p id="dm-ballpark" class="hidden text-white/70 text-base mb-3">Your ballpark: <strong id="dm-price" class="text-white"></strong> <span id="dm-details" class="text-white/50 text-sm"></span></p>
+    <h1 class="font-display text-3xl lg:text-5xl text-white mb-4" style="letter-spacing:-0.03em;line-height:1.12">Want the real number, and a design you can actually see?</h1>
+    <p class="text-white/70 text-lg max-w-2xl" style="line-height:1.65">The calculator gives you a ballpark from our standard pricing. A free Custom Design Meeting gets you the exact price for your yard and a design made for your home.</p>
+  </div>
+</section>
+
+<section class="py-12 lg:py-16 bg-stone-50">
+  <div class="max-w-4xl mx-auto px-5 lg:px-8">
+    <div class="grid sm:grid-cols-2 gap-4 mb-12">
+      <div class="bg-white rounded-2xl p-6 border border-stone-200">
+        <p class="text-navy-700/50 text-xs font-bold tracking-widest uppercase mb-3">The ballpark <span class="normal-case tracking-normal font-normal">(done)</span></p>
+        <ul class="text-navy-700/70 text-[15px] space-y-2.5">
+          <li>• A rough price from standard rates</li>
+          <li>• Your best guess at the size</li>
+          <li>• No drawing</li>
+          <li>• Doesn't account for footings, slope or access</li>
+        </ul>
+      </div>
+      <div class="bg-white rounded-2xl p-6" style="border:2px solid #d4a030;box-shadow:0 18px 40px rgba(13,21,32,.08);">
+        <p class="text-gold-600 text-xs font-bold tracking-widest uppercase mb-3">Custom Design Meeting <span class="normal-case tracking-normal font-normal">(free)</span></p>
+        <ul class="text-navy-900 text-[15px] space-y-2.5 font-medium">
+          <li>✓ An exact price for your yard and your build</li>
+          <li>✓ A custom design, so you see what it'll look like</li>
+          <li>✓ Mike measures, checks footings and access</li>
+          <li>✓ About 15 minutes, no pressure</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="book" class="bg-white rounded-2xl p-4 lg:p-8" style="box-shadow:0 24px 60px rgba(13,21,32,0.10);scroll-margin-top:84px;">
+      <h2 class="font-display text-2xl lg:text-3xl text-navy-900 mb-1 text-center" style="letter-spacing:-0.02em">Pick a time for your free design meeting</h2>
+      <p class="text-navy-700/55 text-sm mb-5 text-center">Mike comes to you. Your details are already filled in.</p>
+      <iframe id="dm-cal" title="Book a Custom Design Meeting" src="https://api.morejobcalls.com/widget/booking/3tdEhe7RsxzwiW5on2oB" style="width:100%;border:none;overflow:hidden;min-height:720px;" scrolling="no"></iframe>
+    </div>
+
+    <p class="text-center text-navy-700/60 text-sm mt-8">Rather talk first? Call or text Mike at <a href="tel:6176786446" class="text-gold-600 font-semibold">617-678-6446</a>.</p>
+    <p class="text-center text-navy-700/45 text-xs mt-3">40 years building on the South Shore · 500+ decks built · Licensed &amp; insured (HIC #181337)</p>
+  </div>
+</section>
+
+<script>
+(function () {
+  'use strict';
+  var d = null;
+  try { d = JSON.parse(sessionStorage.getItem('bgc_deck_calc') || 'null'); } catch (e) {}
+  var cal = document.getElementById('dm-cal');
+  var src = 'https://api.morejobcalls.com/widget/booking/3tdEhe7RsxzwiW5on2oB';
+  if (d) {
+    if (d.email) { document.getElementById('dm-email').textContent = d.email; document.getElementById('dm-sent').classList.remove('hidden'); }
+    if (d.estimate_fmt) {
+      document.getElementById('dm-price').textContent = d.estimate_fmt + '.';
+      document.getElementById('dm-details').textContent = 'Full breakdown is in your inbox.';
+      document.getElementById('dm-ballpark').classList.remove('hidden');
+    }
+    var q = new URLSearchParams();
+    if (d.first_name) q.set('first_name', d.first_name);
+    if (d.last_name) q.set('last_name', d.last_name);
+    if (d.email) q.set('email', d.email);
+    if (d.phone) q.set('phone', '+1' + d.phone);
+    src += '?' + q.toString();
+  }
+  cal.src = src;
+  var s = document.createElement('script');
+  s.src = 'https://api.morejobcalls.com/js/form_embed.js'; s.async = true; document.body.appendChild(s);
+})();
+</script>
+
+
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="bg-navy-950 border-t border-white/10 pt-16 pb-8">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+
+      <!-- Brand col -->
+      <div class="lg:col-span-1">
+        <a href="/" class="flex items-center gap-3 mb-5" aria-label="Biviano General Contracting Home">
+          <img src="assets/brand/favicon-dark.png" alt="Biviano General Contracting logo" class="h-10 w-10 rounded-full object-contain flex-shrink-0 bg-white/5" />
+          <div class="leading-tight">
+            <div class="text-white font-semibold text-sm tracking-wide">BIVIANO</div>
+            <div class="text-gold-400 text-xs font-medium tracking-widest uppercase">General Contracting</div>
+          </div>
+        </a>
+        <p class="text-white/45 text-sm leading-relaxed mb-5" style="line-height: 1.7;">Licensed, insured, and trusted for 40+ years. Serving Marshfield, Duxbury, Scituate, and the South Shore.</p>
+        <a href="tel:6176786446" class="text-gold-400 font-semibold text-base hover:text-gold-300 transition-colors duration-150">617-678-6446</a>
+        <div class="mt-5 flex items-center gap-3">
+          <a href="https://www.facebook.com/Bivianocontracting" target="_blank" rel="noopener" aria-label="Follow Biviano on Facebook" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/10 hover:bg-[#1877F2] text-white transition-colors duration-150">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07Z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/Bivianocontracting" target="_blank" rel="noopener" class="text-white/50 hover:text-white text-sm transition-colors duration-150">Follow us on Facebook</a>
+        </div>
+      </div>
+
+      <!-- Pages -->
+      <div>
+        <h4 class="text-white font-semibold text-xs uppercase tracking-widest mb-4">Pages</h4>
+        <ul class="space-y-2.5">
+          <li><a href="/about" class="text-white/50 hover:text-white text-sm transition-colors duration-150">About Us</a></li>
+          <li><a href="/service" class="text-white/50 hover:text-white text-sm transition-colors duration-150">Services</a></li>
+          <li><a href="/testimonial" class="text-white/50 hover:text-white text-sm transition-colors duration-150">Testimonials</a></li>
+          <li><a href="/finance" class="text-white/50 hover:text-white text-sm transition-colors duration-150">Financing</a></li>
+          <li><a href="/community" class="text-white/50 hover:text-white text-sm transition-colors duration-150">Community</a></li>
+          <li><a href="/roadmap" class="text-white/50 hover:text-white text-sm transition-colors duration-150">Our Process</a></li>
+          <li><a href="/blog" class="text-white/50 hover:text-white text-sm transition-colors duration-150">Blog</a></li>
+          <li><a href="/contact" class="text-white/50 hover:text-white text-sm transition-colors duration-150">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h4 class="text-white font-semibold text-xs uppercase tracking-widest mb-4">Services</h4>
+        <ul class="space-y-2.5">
+          <li><a href="https://bivianomodularbuilders.com" target="_blank" rel="noopener" class="text-white/50 hover:text-white text-sm transition-colors duration-150">Custom Modular Homes</a></li>
+          <li><a href="/service-decks" class="text-white/50 hover:text-white text-sm transition-colors duration-150">Decks</a></li>
+          <li><a href="/service-adu" class="text-white/50 hover:text-white text-sm transition-colors duration-150">ADU</a></li>
+          <li><a href="/service-renovations" class="text-white/50 hover:text-white text-sm transition-colors duration-150">Renovations &amp; Additions</a></li>
+          <li><a href="/service-kitchen" class="text-white/50 hover:text-white text-sm transition-colors duration-150">Kitchen &amp; Baths</a></li>
+          <li><a href="/service-elevation" class="text-white/50 hover:text-white text-sm transition-colors duration-150">House Elevations</a></li>
+          <li><a href="/service-small" class="text-white/50 hover:text-white text-sm transition-colors duration-150">Small Projects</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 class="text-white font-semibold text-xs uppercase tracking-widest mb-4">Contact</h4>
+        <ul class="space-y-3">
+          <li class="flex items-start gap-2.5">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#e8b84b" class="mt-0.5 flex-shrink-0"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+            <a href="tel:6176786446" class="text-white/50 hover:text-white text-sm transition-colors duration-150">617-678-6446</a>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#e8b84b" class="mt-0.5 flex-shrink-0"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            <a href="mailto:mbiviano@hotmail.com" class="text-white/50 hover:text-white text-sm transition-colors duration-150">mbiviano@hotmail.com</a>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#e8b84b" class="mt-1 flex-shrink-0"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            <span class="text-white/50 text-sm">2183 Ocean Street<br/>Marshfield, MA 02050</span>
+          </li>
+        </ul>
+
+        <!-- Review platforms -->
+        <div class="mt-6">
+          <div class="text-white/30 text-xs mb-3 uppercase tracking-wider">Find Us On</div>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://www.google.com/search?q=biviano+general+contracting#lrd=0x89e4a1329ef00001:0x1661403b88d191d9,1,,,," target="_blank" rel="noopener" class="text-white/40 hover:text-white text-xs border border-white/15 hover:border-white/30 rounded px-2.5 py-1 cursor-pointer transition-colors duration-150">Google</a>
+            <a href="https://www.yelp.com/biz/biviano-general-contracting-marshfield" target="_blank" rel="noopener" class="text-white/40 hover:text-white text-xs border border-white/15 hover:border-white/30 rounded px-2.5 py-1 cursor-pointer transition-colors duration-150">Yelp</a>
+            <a href="https://www.homeadvisor.com/rated.MichealJBiviano.69654705.html" target="_blank" rel="noopener" class="text-white/40 hover:text-white text-xs border border-white/15 hover:border-white/30 rounded px-2.5 py-1 cursor-pointer transition-colors duration-150">HomeAdvisor</a>
+            <a href="https://www.facebook.com/Bivianocontracting/" target="_blank" rel="noopener" class="text-white/40 hover:text-white text-xs border border-white/15 hover:border-white/30 rounded px-2.5 py-1 cursor-pointer transition-colors duration-150">Facebook</a>
+            <span class="text-white/40 hover:text-white text-xs border border-white/15 hover:border-white/30 rounded px-2.5 py-1 cursor-pointer transition-colors duration-150">Trex Pro</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
+      <p class="text-white/30 text-xs">© 2025 All Rights Reserved by Biviano General Contracting · Marketing by <a href="https://morejobcalls.com/" target="_blank" rel="nofollow noopener" class="hover:text-white transition-colors duration-150">MoreJobCalls.com</a></p>
+      <p class="text-white/30 text-xs">MA HIC Reg. #181337 · MA CSL #CS-108728</p>
+      <p class="text-white/20 text-xs">Marshfield · Duxbury · Scituate · South Shore, MA</p>
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- ============================================================
+     FLOATING MOBILE CTA (appears after scroll)
+     ============================================================ -->
+<div id="floating-cta" class="fixed bottom-0 left-0 right-0 z-40 lg:hidden bg-white border-t border-stone-200 px-4 py-3" style="box-shadow: 0 -4px 24px rgba(13,21,32,0.12);">
+  <div class="flex gap-3">
+    <a href="tel:6176786446" class="flex-1 bg-navy-900 text-white font-semibold text-sm py-3 rounded-lg text-center flex items-center justify-center gap-2">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+      Call Now
+    </a>
+    <a href="/contact" class="flex-1 btn-gold text-navy-950 font-bold text-sm py-3 rounded-lg text-center">
+      Get My Free Estimate
+    </a>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+  // Sticky nav scroll class
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+
+  // Floating mobile CTA
+  const floatingCta = document.getElementById('floating-cta');
+  window.addEventListener('scroll', () => {
+    floatingCta.classList.toggle('show', window.scrollY > 300);
+  }, { passive: true });
+
+  // Scroll reveal (IntersectionObserver)
+  const revealEls = document.querySelectorAll('.reveal');
+  if (revealEls.length) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    revealEls.forEach(el => observer.observe(el));
+  }
+
+  // Service card image scale on hover
+  document.querySelectorAll('.service-card').forEach(card => {
+    const img = card.querySelector('img');
+    if (!img) return;
+    card.addEventListener('mouseenter', () => img.style.transform = 'scale(1.06)');
+    card.addEventListener('mouseleave', () => img.style.transform = 'scale(1)');
+  });
+</script>
+
+  <script src="assets/forms.js" defer></script>
+  <script src="assets/lead-relay.js" defer></script>
+</body>
+</html>
