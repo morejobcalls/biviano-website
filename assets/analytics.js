@@ -20,6 +20,8 @@
      3. Fires `click_to_call` on every `tel:` link (~136 across the site).
      4. Captures gclid / gbraid / wbraid / fbclid / utm_* into localStorage for
         90 days and hands them to `assets/forms.js` for the GHL payload.
+     5. Loads the Meta pixel 30278971688371510 (PageView every page, Lead on
+        the same success path as generate_lead). Added 2026-12-18.
 
    CONTRACT WITH assets/forms.js
      forms.js calls  window.bgcAttr()                 -> flat payload keys
@@ -96,6 +98,43 @@
       for (var i = 0; i < ids.length; i++) { w.gtag('config', ids[i]); }
     } catch (e) {}
   })();
+
+  /* ═════════════════════════════════════════════════════════════════════════
+     META PIXEL (2026-12-18) — standard base code, every page that loads this
+     file. Idempotent: if a page already defines fbq (inline snippet, GTM, a
+     second copy of this file) we do not re-inject fbevents.js, and the
+     __bgc__fbInit flag guarantees init + PageView fire once per page view.
+     Lead fires ONLY on the lead-success path below, never on submit.
+     ═════════════════════════════════════════════════════════════════════════ */
+  var META_PIXEL_ID = '30278971688371510';
+
+  (function loadMetaPixel() {
+    if (!META_PIXEL_ID || w.__bgc__fbInit) { return; }
+    w.__bgc__fbInit = true;
+    try {
+      if (typeof w.fbq !== 'function') {
+        /* Facebook's standard base code, unminified. */
+        var n = w.fbq = function () {
+          if (n.callMethod) { n.callMethod.apply(n, arguments); } else { n.queue.push(arguments); }
+        };
+        if (!w._fbq) { w._fbq = n; }
+        n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+        var t = d.createElement('script');
+        t.async = true;
+        t.src = 'https://connect.facebook.net/en_US/fbevents.js';
+        var first = d.getElementsByTagName('script')[0];
+        if (first && first.parentNode) { first.parentNode.insertBefore(t, first); }
+        else { (d.head || d.documentElement).appendChild(t); }
+      }
+      w.fbq('init', META_PIXEL_ID);
+      w.fbq('track', 'PageView');
+    } catch (e) { /* blocked by an ad blocker — nothing on the page depends on it */ }
+  })();
+
+  function fbTrack(name, params) {
+    try { if (typeof w.fbq === 'function') { w.fbq('track', name, params || {}); } } catch (e) {}
+  }
+
 
   /* ═════════════════════════════════════════════════════════════════════════
      ATTRIBUTION CAPTURE
@@ -208,6 +247,9 @@
       town:          det.town || '',
       lead_source:   det.lead_source || ''
     });
+
+    /* Meta Lead — same success path, same per-page-view dedupe as above. */
+    fbTrack('Lead', { content_category: det.project_type || '', content_name: det.lead_source || '' });
 
     if (AW_LEAD_LABEL) {
       var conv = { send_to: AW_LEAD_LABEL };

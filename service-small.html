@@ -191,7 +191,7 @@
       </a>
 
       <!-- Desktop Nav -->
-      <div class="hidden lg:flex items-center gap-6">
+      <div class="hidden lg:flex items-center gap-5 xl:gap-6 whitespace-nowrap">
         <div class="dropdown-parent relative">
           <a href="/service" class="text-white hover:text-white text-sm font-medium flex items-center gap-1 py-5">
             Services <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
@@ -208,6 +208,15 @@
             </div>
           </div>
         </div>
+        <div class="dropdown-parent relative">
+          <a href="/deck-cost-calculator" class="text-white/75 hover:text-white text-sm font-medium flex items-center gap-1 py-5">Pricing <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></a>
+          <div class="dropdown absolute top-full left-1/2 -translate-x-1/2 pt-1 z-50 w-72">
+            <div class="bg-navy-900 rounded-xl border border-white/10 py-2" style="box-shadow:0 20px 48px rgba(0,0,0,0.45);">
+              <a href="https://bivianomodularbuilders.com/pricing/" target="_blank" rel="noopener" class="flex flex-col px-4 py-2.5 hover:bg-white/8 transition-colors duration-150"><span class="text-white/85 hover:text-white text-sm">Modular Home Cost Estimator</span><span class="text-white/45 text-xs">Ballpark price for a new modular home</span></a>
+              <a href="/deck-cost-calculator" class="flex flex-col px-4 py-2.5 hover:bg-white/8 transition-colors duration-150"><span class="text-white/85 hover:text-white text-sm">Deck Cost Calculator</span><span class="text-white/45 text-xs">See what your deck costs in 60 seconds</span></a>
+            </div>
+          </div>
+        </div>
         <a href="/testimonial" class="text-white/75 hover:text-white text-sm font-medium transition-colors duration-150">Testimonials</a>
         <a href="/finance" class="text-white/75 hover:text-white text-sm font-medium transition-colors duration-150">Financing</a>
         <a href="/about" class="text-white/75 hover:text-white text-sm font-medium transition-colors duration-150">About Us</a>
@@ -215,8 +224,8 @@
       </div>
 
       <!-- Desktop CTA -->
-      <div class="hidden lg:flex items-center gap-3">
-        <a href="tel:6176786446" class="text-white/80 hover:text-gold-400 text-sm font-medium transition-colors duration-150 flex items-center gap-2">
+      <div class="hidden lg:flex items-center gap-3 whitespace-nowrap">
+        <a href="tel:6176786446" class="text-white/80 hover:text-gold-400 text-sm font-medium transition-colors duration-150 hidden xl:flex items-center gap-2">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
           617-678-6446
         </a>
@@ -236,6 +245,9 @@
 
   <!-- Mobile Menu -->
   <div id="mobile-menu" class="mobile-menu flex-col bg-navy-900 border-t border-white/10 px-5 py-4 gap-1">
+    <div class="text-white/50 text-xs uppercase tracking-wider pt-2 pb-1">Pricing</div>
+    <a href="https://bivianomodularbuilders.com/pricing/" target="_blank" rel="noopener" class="text-white/80 hover:text-white py-2 pl-3 text-sm block border-l border-white/20">Modular Home Cost Estimator</a>
+    <a href="/deck-cost-calculator" class="text-white/80 hover:text-white py-2 pl-3 text-sm block border-l border-white/20 mb-2">Deck Cost Calculator</a>
     <div class="text-white/50 text-xs uppercase tracking-wider pt-2 pb-1">Services</div>
     <a href="https://bivianomodularbuilders.com" target="_blank" rel="noopener" class="text-white/80 hover:text-white py-2 pl-3 text-sm block border-l border-white/20">Custom Modular Homes</a>
     <a href="/service-decks" class="text-white/80 hover:text-white py-2 pl-3 text-sm block border-l border-white/20">Decks</a>
