@@ -585,11 +585,16 @@
     var go = function () {
       try { sessionStorage.setItem('bgc_deck_calc', JSON.stringify({ first_name: first, last_name: last, email: email, phone: ph,
         estimate_fmt: payload.estimate_fmt, details: payload.details, town: S.town })); } catch (x) {}
-      try { if (window.gtag) gtag('event', 'generate_lead', { form: 'deck_calculator', value: e.total, currency: 'USD' }); } catch (x) {}
       location.href = '/deck-design-meeting';
     };
     if (bot) { setTimeout(go, 600); return; }
-    window.bgcSendLead(payload).then(go, go);
+    // Real lead only: assets/analytics.js turns this into GA4 generate_lead + Meta pixel Lead (once per page view).
+    // The short pause lets the pixel beacon leave before the page changes.
+    var sent = function () {
+      try { document.dispatchEvent(new CustomEvent('bgc:lead-success', { detail: payload })); } catch (x) {}
+      setTimeout(go, 400);
+    };
+    window.bgcSendLead(payload).then(sent, sent);
   });
 
   // Testing hook: window.__deckCalc() returns the current state + estimate.
