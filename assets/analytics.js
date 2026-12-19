@@ -127,6 +127,8 @@
         else { (d.head || d.documentElement).appendChild(t); }
       }
       w.fbq('init', META_PIXEL_ID);
+      // Ad account pixel (act 711756751892736 optimizes on it), so calculator Leads count for the deck ad sets too
+      w.fbq('init', '1091910979596153');
       w.fbq('track', 'PageView');
     } catch (e) { /* blocked by an ad blocker — nothing on the page depends on it */ }
   })();
